@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/*
+  Paleta inspirada en Arequipa:
+  sillar (piedra volcánica blanca), sillar rosado (ignimbrita salmón),
+  basalto (texto), piedra (texto secundario) y cielo (el azul de altura).
+*/
+@theme {
+  --color-sillar: #edebe6;
+  --color-sillar-claro: #f6f5f2;
+  --color-rosado: #e8d3c8;
+  --color-basalto: #262a31;
+  --color-piedra: #67625d;
+  --color-linea: #d3cec7;
+  --color-cielo: #1d3fb8;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-variation-settings: 'wdth' 100;
+  font-feature-settings: 'kern', 'liga';
+}
+
+::selection {
+  background: var(--color-cielo);
+  color: var(--color-sillar-claro);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cielo);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Titulares: Archivo condensado, el ancho variable es parte del diseño */
+.titular {
+  font-weight: 760;
+  font-variation-settings: 'wdth' 72;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+}
+
+/*
+  Escala tipográfica. Solo el nombre del hero es grande de verdad;
+  todo lo demás baja un escalón para que la página respire.
+*/
+.t-hero {
+  font-size: clamp(3rem, 7.5vw, 6.25rem);
+}
+.t-pagina {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+}
+.t-seccion {
+  font-size: clamp(2rem, 3.6vw, 2.875rem);
+  line-height: 0.95;
+}
+.t-item {
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+  line-height: 1;
+}
+.t-email {
+  font-size: clamp(1.625rem, 4.4vw, 3.25rem);
+}
+
+/* Enlace con subrayado que se dibuja al pasar el cursor */
+.enlace {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 400ms var(--ease-salida), color 200ms;
+}
+.enlace:hover,
+.enlace:focus-visible,
+.enlace[aria-current='page'] {
+  background-size: 100% 1px;
+}
+
+/* ---------- Secuencia de entrada del hero (el único momento animado) ---------- */
+
+/* El nombre se "comprime" desde un ancho amplio hasta su forma condensada */
+@keyframes condensar {
+  from {
+    font-variation-settings: 'wdth' 118;
+    opacity: 0;
+    letter-spacing: 0.01em;
+  }
+  to {
+    font-variation-settings: 'wdth' 72;
+    opacity: 1;
+    letter-spacing: -0.02em;
+  }
+}
+.hero-nombre > span {
+  display: block;
+  animation: condensar 1400ms var(--ease-salida) both;
+}
+.hero-nombre > span:nth-child(2) { animation-delay: 90ms; }
+.hero-nombre > span:nth-child(3) { animation-delay: 180ms; }
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hero-detalle {
+  animation: aparecer 900ms ease-out 900ms both;
+}
+
+/* Curvas de nivel: se trazan de la base a la cumbre, como un ascenso */
+@keyframes trazar {
+  to { stroke-dashoffset: 0; }
+}
+.curva {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: trazar 1800ms var(--ease-salida) both;
+  animation-delay: calc(var(--i) * 70ms + 200ms);
+}
+.cota {
+  animation: aparecer 700ms ease-out both;
+  animation-delay: calc(var(--i) * 70ms + 900ms);
+}
+
+/* Punto de disponibilidad: un pulso lento, no un parpadeo */
+@keyframes latido {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(29 63 184 / 0.35); }
+  50% { box-shadow: 0 0 0 5px rgb(29 63 184 / 0); }
+}
+.latido {
+  animation: latido 2.8s ease-in-out infinite;
+}
+
+/* Transición entre páginas: un fundido breve y discreto */
+::view-transition-old(root) {
+  animation: 160ms ease-out both desvanecer;
+}
+::view-transition-new(root) {
+  animation: 260ms ease-out 80ms both aparecer;
+}
+@keyframes desvanecer {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
