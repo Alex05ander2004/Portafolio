@@ -1,5 +1,6 @@
 // Datos de contacto centralizados: cámbialos aquí y se actualizan en todo el sitio.
 export const site = {
+  url: 'https://willy-huisa.vercel.app',
   name: 'Willy Alexander Huisa Pérez',
   shortName: 'Willy Huisa',
   email: 'whuisa@unsa.edu.pe',
