@@ -14,6 +14,16 @@ const gh = (repo: string) => `https://github.com/Alex05ander2004/${repo}`;
 // Ordenados por relevancia. El primero se destaca también en la página de inicio.
 export const proyectos: Proyecto[] = [
   {
+    slug: 'facturacion-sunat',
+    titulo: 'Facturación electrónica SUNAT',
+    anio: '2026',
+    contexto: 'Proyecto individual',
+    descripcion:
+      'Sistema para emitir facturas, boletas y notas de crédito y débito electrónicas de Perú. Genera el XML UBL 2.1, lo firma digitalmente, lo envía a SUNAT y guarda su respuesta, con PDF y código QR. Cubre bajas, resumen diario, detracciones, ventas al crédito y en dólares, todo probado contra el servicio beta de SUNAT y con pruebas de integración sobre PostgreSQL real.',
+    stack: ['C#', '.NET', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Next.js', 'Docker', 'GitHub Actions'],
+    repo: gh('Sistema_facturacion_SUNAT'),
+  },
+  {
     slug: 'airova',
     titulo: 'Airova',
     anio: '2026',
@@ -53,6 +63,17 @@ export const proyectos: Proyecto[] = [
     stack: ['Kotlin', 'Jetpack Compose', 'Django REST Framework', 'React', 'PostgreSQL'],
     repo: gh('PROYECTO_FINAL_DANP'),
     demo: 'https://proyecto-final-danp.vercel.app',
+  },
+  {
+    slug: 'parkflow',
+    titulo: 'ParkFlow',
+    anio: '2026',
+    contexto: 'Proyecto en equipo',
+    descripcion:
+      'Maqueté y programé la landing page del producto, con diseño responsivo para distintos tamaños de pantalla, y contribuí en parte a la app móvil del equipo, que usa geolocalización.',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Flutter', 'Supabase'],
+    repo: 'https://github.com/AndreRH09/parkflow',
+    demo: 'https://parkflow-kappa.vercel.app',
   },
   {
     slug: 'falex',

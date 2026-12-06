@@ -11,7 +11,7 @@ const resumen = [
   {
     titulo: 'Enfoque técnico',
     texto:
-      'Frontend con React, Next.js y TypeScript, sobre APIs propias en NestJS o Django y PostgreSQL. También apps móviles con Kotlin y Flutter.',
+      'Frontend con React, Next.js y TypeScript, sobre APIs propias en NestJS, .NET o Django y PostgreSQL. También apps móviles con Kotlin y Flutter.',
   },
   {
     titulo: 'Qué busco',

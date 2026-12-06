@@ -12,7 +12,7 @@ const stack = [
   {
     area: 'Servidor y datos',
     detalle: 'Donde viven las reglas y la información.',
-    tools: ['Node.js', 'NestJS', 'Django', 'PostgreSQL', 'Prisma'],
+    tools: ['Node.js', 'NestJS', '.NET', 'Django', 'PostgreSQL', 'Prisma'],
   },
   {
     area: 'Móvil',

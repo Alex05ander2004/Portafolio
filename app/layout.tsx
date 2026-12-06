@@ -14,14 +14,16 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.name}, desarrollador full stack`,
     template: `%s | ${site.shortName}`,
   },
   description:
-    'Estudiante de último año de Ingeniería de Sistemas en la UNSA, Arequipa. Desarrollo web full stack con React, Next.js, NestJS y PostgreSQL, y apps móviles con Kotlin y Flutter.',
+    'Estudiante de último año de Ingeniería de Sistemas en la UNSA, Arequipa. Desarrollo web full stack con React, Next.js, NestJS, .NET y PostgreSQL, y apps móviles con Kotlin y Flutter.',
   openGraph: {
     type: 'website',
+    url: '/',
     locale: 'es_PE',
     title: `${site.name}, desarrollador full stack`,
     description:
